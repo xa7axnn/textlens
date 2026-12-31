@@ -22,7 +22,7 @@ def read_file(path):
     except UnicodeDecodeError:
         raise ValueError("Файл не в кодировке UTF-8") from None
 
-def analyze_text(text):
+def analyze_text(text: str) -> Counter:
     words = Counter()
     for w in word_re.findall(text):
         word = w.casefold()
@@ -33,11 +33,8 @@ def analyze_text(text):
 def top_words(words, n=10):
     return words.most_common(n)
 
-def letter_counter(words):
-    return sum(
-        sum(c.isalpha() for c in word) * count
-        for word, count in words.items()
-    )
+def letter_counter(text):
+    return sum(c.isalpha() for c in text)
 
 if __name__ == "__main__":
     text = read_file("C:/Users/Xa7ax/Desktop/more.txt")
@@ -45,4 +42,4 @@ if __name__ == "__main__":
     print(top_words(words))
     print("Значимых слов:", sum(words.values()))
     print("Уникальных:", len(words))
-    print("Букв:", letter_counter(words))
+    print("Букв:", letter_counter(text))
