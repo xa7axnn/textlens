@@ -39,7 +39,7 @@ def letter_counter(text):
 if __name__ == "__main__":
     text = read_file("C:/Users/Xa7ax/Desktop/more.txt")
     words = analyze_text(text)
-    print(top_words(words))
+    print("10 Самых частых слов: ", top_words(words))
     print("Значимых слов:", sum(words.values()))
     print("Уникальных:", len(words))
     print("Букв:", letter_counter(text))
